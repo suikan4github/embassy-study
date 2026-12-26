@@ -1,0 +1,12 @@
+[build]
+target = "thumbv6m-none-eabi"
+
+[target.'cfg(all(target_arch = "arm", target_os = "none"))']
+# USBケーブル直接接続（BOOTSELモード）で書き込む場合：
+runner = "elf2uf2-rs -d"
+
+# ※Debug Probe (SWD) を使う場合は上の行をコメントアウトし、下の行を有効にしてください
+# runner = "probe-rs run --chip RP2040"
+
+[env]
+DEFMT_LOG = "debug"
