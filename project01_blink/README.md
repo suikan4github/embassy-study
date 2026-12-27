@@ -1,5 +1,25 @@
+# 手続き
 
-# Cargo.toml
+## プロジェクトの作成
+
+プロジェクト名をコマンドラインで指定して作る。
+
+```sh
+cd /workspaces/embassy-study
+
+# プロジェクト名を聞かれたら「project01_blink」と入力（または --name で指定）
+cargo generate --git https://github.com --name project01_blink
+```
+
+
+## ビルド
+```sh
+cd /workspaces/embassy-study/project01_blink
+cargo build
+```
+
+# ファイル
+## Cargo.toml
 ```toml
 [package]
 name = "project01_blink"
@@ -19,8 +39,8 @@ cortex-m-rt = "0.7"
 
 ```
 
-# memory.x
-```
+## memory.x
+```ld
 MEMORY {
     BOOT2 : ORIGIN = 0x10000000, LENGTH = 0x100
     FLASH : ORIGIN = 0x10000100, LENGTH = 2048K - 0x100
@@ -39,7 +59,7 @@ SECTIONS {
 } INSERT BEFORE .text;
 
 ```
-# build.rs
+## build.rs
 ```rs
 use std::env;
 use std::fs::File;
@@ -61,7 +81,7 @@ fn main() {
 }
 ```
 
-# .cargo/config.toml
+## .cargo/config.toml
 
 ```toml
 [build]
@@ -79,7 +99,7 @@ DEFMT_LOG = "debug"
 
 ```
 
-# src/main.rs
+## src/main.rs
 
 ```rs
 #![no_std]
