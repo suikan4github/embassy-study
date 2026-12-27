@@ -28,5 +28,26 @@
 				]
 			}
 		}
-	}
+	},
+	// /run/media ディレクトリをコンテナにマウントして、
+	// 内部からRPI-RP2にファームウェアを書くことができるようにする。
+	// "bind-propagetion=rslave"を指定すると、Picoをbootselモードで
+	// 再接続したときもきちんとコンテナ内部から見えるようになる。
+	"mounts": [
+		"source=/run/media,target=/run/media,type=bind,bind-propagation=rslave"
+	],
+	"runArgs": [
+		// RPI-RP2はvfatな上に/run/media/<userid>もシステム管理下にある。
+		// そこでlabel=disableとすることで、セキュリティ管理対象から外すことで、
+		// コンテナ内部からの操作失敗を抑止する。
+		"--security-opt=label=disable",
+		// ユーザーIDをホストにあわせて、permission deniedを抑止する。
+		"--userns=keep-id"
+	],
+	// ユーザー名も合わせる。
+	"remoteUser": "vscode",
+	// Podman固有。PodManはコンテナのユーザーIDをホストのそれに書き換えようとするが、
+	// その場合、`--userns=keep-id`と競合することがある。`updateRemoteUserUID`を
+	// falseにすると競合が起きない。
+	"updateRemoteUserUID": false
 }
