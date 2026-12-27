@@ -20,13 +20,7 @@
 			// VS Codeにrust-analyzer拡張機能を入れておく。
 			"extensions": [
 				"rust-lang.rust-analyzer"
-			],
-			// rust-analyzerに認識させるサブディレクトリのリスト。
-			"settings": {
-				"rust-analyzer.linkedProjects": [
-					"./project01_blink/Cargo.toml"
-				]
-			}
+			]
 		}
 	},
 	// /run/media ディレクトリをコンテナにマウントして、
