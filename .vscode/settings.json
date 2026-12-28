@@ -5,6 +5,8 @@
         "./project00_turn_on/Cargo.toml",
         "./project01_blink/Cargo.toml",
         "./project02_task/Cargo.toml",
-        "./project03_dual/Cargo.toml"
+        "./project03_dual/Cargo.toml",
+        "./project04_crate/Cargo.toml"
+
     ]
 }
