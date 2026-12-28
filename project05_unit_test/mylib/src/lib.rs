@@ -48,6 +48,8 @@ mod tests {
     use super::{BlinkIo, blinker_with};
     use std::vec::Vec;
 
+    // テスト結果記録用のイベント列挙型
+    // 処理のためにいくつかのtraitを実装している。
     #[derive(Debug, PartialEq, Eq)]
     enum Event {
         High,
@@ -55,11 +57,16 @@ mod tests {
         Wait(u64),
     }
 
+    // モック用のI/O構造体
+    // イベントのヒストリーを記録する。
     #[derive(Default)]
     struct MockIo {
         events: Vec<Event>,
     }
 
+    // モック用の構造体であるMocIOは、blinker_withに渡せるように
+    // BlinkIoトレイトを実装しなければならない。
+    // この実装ではメソッドが呼ばれる度にそれをベクターに記録している。
     impl BlinkIo for MockIo {
         fn set_high(&mut self) {
             self.events.push(Event::High);
@@ -74,29 +81,17 @@ mod tests {
         }
     }
 
-    struct NoopWake;
-
-    impl std::task::Wake for NoopWake {
-        fn wake(self: std::sync::Arc<Self>) {}
-    }
-
-    fn poll_ready<F: core::future::Future>(future: F) -> F::Output {
-        let waker = std::task::Waker::from(std::sync::Arc::new(NoopWake));
-        let mut context = std::task::Context::from_waker(&waker);
-        let mut future = std::boxed::Box::pin(future);
-
-        match future.as_mut().poll(&mut context) {
-            std::task::Poll::Ready(output) => output,
-            std::task::Poll::Pending => panic!("mock blinker future should be immediately ready"),
-        }
-    }
-
     #[test]
     fn blinker_sets_led_and_waits_in_order() {
+        // モックI/Oを初期化する。
         let mut io = MockIo::default();
 
-        poll_ready(blinker_with(&mut io, 500, 400));
+        // async関数であるblinker_withを同期的に実行するためにblock_onを使う。
+        // この関数では問題ないが、実際に非同期環境で使う場合は
+        // 適切なExecutor上でawaitする必要がある。
+        futures::executor::block_on(blinker_with(&mut io, 500, 400));
 
+        // blinker_withが正しく順序通りにイベントを記録していることを確認する。
         assert_eq!(
             io.events,
             [Event::High, Event::Wait(500), Event::Low, Event::Wait(400)]

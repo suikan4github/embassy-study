@@ -6,3 +6,6 @@ edition = "2024"
 [dependencies]
 embassy-rp = { version = "0.3", features = ["rp2040"] }
 embassy-time = "0.4"
+
+[dev-dependencies]
+futures = { version = "0.3", default-features = false, features = ["executor", "std"] }
