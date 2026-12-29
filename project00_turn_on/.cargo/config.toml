@@ -6,7 +6,7 @@ target = "thumbv6m-none-eabi"
 # `cargo run`でUF2を生成し、BOOTSEL中のPicoへ自動で書き込む。
 runner = "elf2uf2-rs -d"
 
-# Picoへ直接書き込む場合は上の行をコメントアウトし、下の行を有効にしてください。
+# Picoへ直接書き込む場合は上の行をコメントアウトし、下の行を有効にする。
 # runner = "probe-rs run --chip RP2040"
 
 [env]
