@@ -1,20 +1,22 @@
 {
-	"name": "Ubuntu",
+	"name": "embassy-study",
+	// コンテナのインストールはDockerfileで行う。
 	"build": {
 		"dockerfile": "Dockerfile"
 	},
+	// コンテナを作った後、devcontainerにRust環境を導入する。
 	"features": {
 		"ghcr.io/devcontainers/features/rust:1": {}
 	},
-	// USBデバイス（PicoやDebug Probe）をコンテナ内から認識させる設定
-	"runArgs": [
-		"--privileged",
-		"-v",
-		"/dev/bus/usb:/dev/bus/usb"
-	],
-	// DockerfileのビルドとRust Featureの導入が完了した後にARMターゲットやツールを入れる
-	"postCreateCommand": "rustup target add thumbv6m-none-eabi && cargo install cargo-generate elf2uf2-rs",
-	// プロジェクト固有の設定したが、
+	// DockerfileのビルドとRust Featureの導入が完了した後にRustのARMターゲットやツールを入れる
+	"postCreateCommand": {
+		// thumbv6m-none-eabiターゲットを追加する。
+		"addRustTarget": "rustup target add thumbv6m-none-eabi",
+		// cargo-generateとelf2uf2-rsをインストールする。
+		// elf2uf2-rsはRaspberry Pi Picoにファームウェアを書き込むためのツール。
+		"installCargoTools": "cargo install cargo-generate elf2uf2-rs"
+	},
+	// VS Codeのカスタマイズや拡張機能の設定などを行う。
 	"customizations": {
 		"vscode": {
 			// VS Codeにrust-analyzer拡張機能を入れておく。
@@ -23,24 +25,21 @@
 			]
 		}
 	},
-	// /run/media ディレクトリをコンテナにマウントして、
+	// ホストの/run/media ディレクトリをコンテナにマウントして、
 	// 内部からRPI-RP2にファームウェアを書くことができるようにする。
 	// "bind-propagetion=rslave"を指定すると、Picoをbootselモードで
 	// 再接続したときもきちんとコンテナ内部から見えるようになる。
 	"mounts": [
 		"source=/run/media,target=/run/media,type=bind,bind-propagation=rslave"
 	],
+	// VS Codeの追加引数。
 	"runArgs": [
-		// RPI-RP2はvfatな上に/run/media/<userid>もシステム管理下にある。
-		// そこでlabel=disableとすることで、セキュリティ管理対象から外すことで、
-		// コンテナ内部からの操作失敗を抑止する。
-		"--security-opt=label=disable",
-		// ユーザーIDをホストにあわせて、permission deniedを抑止する。
+		// ユーザーIDをホストにあわせて、/run/mediaにアクセスしたときのpermission deniedを抑止する。
 		"--userns=keep-id"
 	],
-	// ユーザー名も合わせる。
+	// /run/mediaにアクセスするために、ユーザー名もホストに合わせる。
 	"remoteUser": "vscode",
-	// Podman固有。PodManはコンテナのユーザーIDをホストのそれに書き換えようとするが、
+	// Podman固有。PodmanはコンテナのユーザーIDをホストのそれに書き換えようとするが、
 	// その場合、`--userns=keep-id`と競合することがある。`updateRemoteUserUID`を
 	// falseにすると競合が起きない。
 	"updateRemoteUserUID": false

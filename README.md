@@ -1,40 +1,36 @@
 # embassy-strudy
-A repo for self-lerning. Contails multiple projects.
+RustのEmbassyフレームワークを学ぶための自習用リポジトリ。複数のプロジェクトを含む。
 
 ## ツール類のインストール。
-コンテナに対して1度だけ行う。`.vscode/Dockerfile`に追加済み。
+コンテナへのツールのインストールは、`.devcontainer/devcontainer.json`および`Dockerfile`で行っている。
+詳細は当該ファイルのコメントを参照。
 
-```sh
-# このコマンドはDockerfileで宣言している。
-# 1. elf2uf2-rsをビルドするために必要なツールのインストール。
-sudo apt-get update && sudo apt-get install -y pkg-config libudev-dev
+この二つのファイルからコンテナをビルドすると、
 
-# 以下は devcontainer.jsonのpostCreateCommandで実行している。
-# 2. Raspberry Pi Pico (RP2040 / Cortex-M0+) 用のコンパイルターゲットを追加
-rustup target add thumbv6m-none-eabi
+- RustのARMターゲットが追加される。
+- cargo-generateやelf2uf2-rsなどのツールがインストールされる。
+- VS Codeにrust-analyzer拡張機能が導入される。
+- ホストの `/run/media` ディレクトリがコンテナにマウントされ、Picoにファームウェアを書き込めるようになる。
 
-# 3. プロジェクトテンプレート生成ツールを導入
-cargo install cargo-generate
-
-# 4. 書き込みツールを導入（どちらか使う方をインストール）
-# ・BOOTSELモード＋USBケーブルでUF2ファイルを生成・書き込みする場合
-cargo install elf2uf2-rs
-# ・Debug Probe (SWD) を使う場合
-# cargo install probe-rs-tools
-```
 
 ## パスの設定
 ルートフォルダ `/workspace`をワーキングディレクトリとする場合、作成した`project01_blink`のコード補完やエラーチェックを有効にするため、`.vscode/settings.json`にpathを追加する。
 
-なお、この宣言はdevcontainer.jsonで行なっているので、手動でやる必要はない。
-
+例：
 ```json
 {
   "rust-analyzer.linkedProjects": [
-    "./既存のx86プロジェクト/Cargo.toml",
     "./project01_blink/Cargo.toml"
   ]
 }
 ```
 
 
+## プロジェクトの作成
+プロジェクト名をコマンドラインで指定して作る。
+
+```sh
+cd /workspaces/embassy-study
+
+cargo generate --git https://github.com --name project00_turn_on
+```
