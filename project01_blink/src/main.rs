@@ -1,7 +1,6 @@
 #![no_std]
 #![no_main]
 
-use defmt::*;
 use embassy_executor::Spawner;
 use embassy_rp::gpio::{Level, Output};
 use embassy_time::Timer;
@@ -13,11 +12,9 @@ async fn main(_spawner: Spawner) {
     let mut led = Output::new(p.PIN_25, Level::Low);
 
     loop {
-        info!("LED ON");
         led.set_high();
         Timer::after_millis(500).await;
 
-        info!("LED OFF");
         led.set_low();
         Timer::after_millis(500).await;
     }
