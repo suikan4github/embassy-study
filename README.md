@@ -1,6 +1,18 @@
 # embassy-strudy
 RustのEmbassyフレームワークを学ぶための自習用リポジトリ。複数のプロジェクトを含む。
 
+## テスト済み環境
+- Fedora 45 (Kinoite)
+- Ubuntu 26.04
+
+
+## 事前の準備
+Ubuntuの場合、以下のコマンドを実行して必要なパッケージをインストールする。
+```sh
+sudo apt update
+sudo apt install git docker-compose-v2 docker-buildx 
+```
+
 ## コンテナ
 コンテナイメージは、`ghcr.io/suikan4github/embassy-thumb-container:latest` を使用する。
 
