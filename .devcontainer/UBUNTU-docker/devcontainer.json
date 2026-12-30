@@ -1,10 +1,13 @@
 {
 	"name": "Embassy Thumb Dev",
 	"image": "ghcr.io/suikan4github/embassy-thumb-container:latest",
-	// Mount the /run/media to write the build image to RasPi Pico.
+	// Mount the USB mass storage host mount point to write the build image to RasPi Pico.
 	"mounts": [
-		"source=/media,target=/media,type=bind,bind-propagation=rslave"
-	],
+		// Ubuntu 24.04
+//		"source=/media,target=/media,type=bind,bind-propagation=rslave"
+		// Ubuntu 26.04 
+		"source=/run/media,target=/run/media,type=bind,bind-propagation=rslave"
+],
 	// To refuse the permission denied on acccess to /run/media, 
 	// we need to tweak the userID.
 	"remoteUser": "vscode",

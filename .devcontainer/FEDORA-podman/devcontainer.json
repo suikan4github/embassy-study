@@ -1,7 +1,7 @@
 {
 	"name": "Embassy Thumb Dev",
 	"image": "ghcr.io/suikan4github/embassy-thumb-container:latest",
-	// Mount the /run/media to write the build image to RasPi Pico.
+	// Mount the USB mass storage host mount point to write the build image to RasPi Pico.
 	"mounts": [
 		"source=/run/media,target=/run/media,type=bind,bind-propagation=rslave"
 	],
