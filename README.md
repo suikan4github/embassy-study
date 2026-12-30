@@ -1,33 +1,21 @@
 # embassy-strudy
 RustのEmbassyフレームワークを学ぶための自習用リポジトリ。複数のプロジェクトを含む。
 
-## ツール類のインストール。
-コンテナへのツールのインストールは、`.devcontainer/devcontainer.json`および`Dockerfile`で行っている。
-詳細は当該ファイルのコメントを参照。
+## コンテナ
+コンテナイメージは、`ghcr.io/suikan4github/embassy-thumb-container:latest` を使用する。
 
-この二つのファイルからコンテナをビルドすると、
+このコンテナには標準的なRust開発環境に加えて、ARMターゲットや必要なツールがあらかじめインストールされている。
+詳細は　[embassy-thumb-containerリポジトリ](https://github.com/suikan4github/embassy-thumb-container)を参照。
 
-- RustのARMターゲットが追加される。
-- cargo-generateやelf2uf2-rsなどのツールがインストールされる。
-- VS Codeにrust-analyzer拡張機能が導入される。
-- ホストの `/run/media` ディレクトリがコンテナにマウントされ、Picoにファームウェアを書き込めるようになる。
+## devcontainer.json
+FedoraとUbuntuの二つのデスクトップ環境で使用するため、`.devcontainer`配下にサブフォルダを作ってそれぞれの環境用の設定を置いてある。
 
-
-## パスの設定
-ルートフォルダ `/workspace`をワーキングディレクトリとする場合、作成した`project01_blink`のコード補完やエラーチェックを有効にするため、`.vscode/settings.json`にpathを追加する。
-
-例：
-```json
-{
-  "rust-analyzer.linkedProjects": [
-    "./project01_blink/Cargo.toml"
-  ]
-}
-```
+コンテナ起動時にVS Codeがどちらを使うかユーザーに問い合わせる。
 
 
 ## プロジェクトの作成
-プロジェクト名をコマンドラインで指定して作る。
+プロジェクト名をコマンドラインで指定して作る場合はコンテナ内で以下のコマンドを実行する。
+
 
 ```sh
 cd /workspaces/embassy-study

@@ -1,0 +1,12 @@
+{
+	"name": "Embassy Thumb Dev",
+	"image": "ghcr.io/suikan4github/embassy-thumb-container:latest",
+	// Mount the /run/media to write the build image to RasPi Pico.
+	"mounts": [
+		"source=/media,target=/media,type=bind,bind-propagation=rslave"
+	],
+	// To refuse the permission denied on acccess to /run/media, 
+	// we need to tweak the userID.
+	"remoteUser": "vscode",
+	"updateRemoteUserUID": false
+}
