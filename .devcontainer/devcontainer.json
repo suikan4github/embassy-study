@@ -1,46 +1,17 @@
 {
-	"name": "embassy-study",
-	// コンテナのインストールはDockerfileで行う。
-	"build": {
-		"dockerfile": "Dockerfile"
-	},
-	// コンテナを作った後、devcontainerにRust環境を導入する。
-	"features": {
-		"ghcr.io/devcontainers/features/rust:1": {}
-	},
-	// DockerfileのビルドとRust Featureの導入が完了した後にRustのARMターゲットやツールを入れる
-	"postCreateCommand": {
-		// thumbv6m-none-eabiターゲットを追加する。
-		"addRustTarget": "rustup target add thumbv6m-none-eabi",
-		// cargo-generateとelf2uf2-rsをインストールする。
-		// elf2uf2-rsはRaspberry Pi Picoにファームウェアを書き込むためのツール。
-		"installCargoTools": "cargo install cargo-generate elf2uf2-rs"
-	},
-	// VS Codeのカスタマイズや拡張機能の設定などを行う。
-	"customizations": {
-		"vscode": {
-			// VS Codeにrust-analyzer拡張機能を入れておく。
-			"extensions": [
-				"rust-lang.rust-analyzer"
-			]
-		}
-	},
-	// ホストの/run/media ディレクトリをコンテナにマウントして、
-	// 内部からRPI-RP2にファームウェアを書くことができるようにする。
-	// "bind-propagetion=rslave"を指定すると、Picoをbootselモードで
-	// 再接続したときもきちんとコンテナ内部から見えるようになる。
+	"name": "Embassy Thumb Dev",
+	"image": "ghcr.io/suikan4github/embassy-thumb-container:latest",
+	// Mount the /run/media to write the build image to RasPi Pico.
 	"mounts": [
 		"source=/run/media,target=/run/media,type=bind,bind-propagation=rslave"
 	],
-	// VS Codeの追加引数。
+	// To allow mounting /run/media on Fedora, we need to disable the security option.
 	"runArgs": [
-		// ユーザーIDをホストにあわせて、/run/mediaにアクセスしたときのpermission deniedを抑止する。
-		"--userns=keep-id"
+		"--userns=keep-id",
+		"--security-opt=label=disable"
 	],
-	// /run/mediaにアクセスするために、ユーザー名もホストに合わせる。
+	// To refuse the permission denied on acccess to /run/media, 
+	// we need to tweak the userID.
 	"remoteUser": "vscode",
-	// Podman固有。PodmanはコンテナのユーザーIDをホストのそれに書き換えようとするが、
-	// その場合、`--userns=keep-id`と競合することがある。`updateRemoteUserUID`を
-	// falseにすると競合が起きない。
 	"updateRemoteUserUID": false
 }
