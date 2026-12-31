@@ -7,16 +7,27 @@ RustのEmbassyフレームワークを学ぶための自習用リポジトリ。
 
 
 ## 事前の準備
+### Fedora用の事前準備
+Fedoraの場合、VS Codeの設定を`Ctrl`+`,`で開き、`dev.containers.dockerPath`に`podman`を設定する。
+
+または`settings.json`を直接編集して、以下の設定を追加する。
+
+```json
+  "dev.containers.dockerPath": "podman",
+```
+
+
+### Ubuntu用の事前準備
 Ubuntuの場合、以下のコマンドを実行して必要なパッケージをインストールする。
 ```sh
 sudo apt update
 sudo apt install git docker-compose-v2 docker-buildx 
 sudo usermod -aG docker $USER
 ```
-コマンド実行後、一度ログアウトする事。
+コマンド実行後、一度ログアウトすること。
 
 ## コンテナ
-コンテナイメージは、`ghcr.io/suikan4github/embassy-thumb-container:latest` を使用する。
+コンテナイメージは、`ghcr.io/suikan4github/embassy-thumb-container:latest` を使用している。
 
 このコンテナには標準的なRust開発環境に加えて、ARMターゲットや必要なツールがあらかじめインストールされている。
 詳細は　[embassy-thumb-containerリポジトリ](https://github.com/suikan4github/embassy-thumb-container)を参照。
@@ -40,5 +51,5 @@ VS Codeはコンテナ起動時にどれを使うかユーザーに問い合わ�
 ```sh
 cd /workspaces/embassy-study
 
-cargo generate --git https://github.com --name project000_turn_on
+cargo generate --git https://github.com --name project_foo
 ```

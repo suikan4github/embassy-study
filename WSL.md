@@ -46,7 +46,9 @@ sudo chown -R ${USER}:${USER} /run/media/${USER}/
 ```
 
 次にudevルールを作成して、Picoが接続されたときに自動的にマウントされるようにする。
-なお、このコードはファイルへの書き込み時に`${USER}`や`id -u`、`id -g`が展開されるようにしているため、シングルクォートではなくダブルクォートを使用している。スクリプト内で実行すると正常に動作しないため、必ずシェル上で直接実行すること。
+なお、このコードはファイルへの書き込み時に`${USER}`や`id -u`、`id -g`が展開されるようにしているため、シングルクォートではなくダブルクォートを使用している。
+
+スクリプト内で実行すると正常に動作しないため、必ずシェル上で直接実行すること。
 ```sh
 sudo tee /etc/udev/rules.d/99-rpi-rp2-automount.rules << EOF
 ACTION=="add", SUBSYSTEM=="block", ENV{ID_FS_LABEL}=="RPI-RP2", RUN+="/usr/bin/systemd-mount --no-block --automount=no -o uid=$(id -u),gid=$(id -g),flush /dev/%k /run/media/${USER}/RPI-RP2"
