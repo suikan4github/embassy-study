@@ -7,14 +7,14 @@
 ```sh
 cd /workspaces/embassy-study
 
-# プロジェクト名を聞かれたら「project01_blink」と入力（または --name で指定）
-cargo generate --git https://github.com --name project01_blink
+# プロジェクト名を聞かれたら「project001_blink」と入力（または --name で指定）
+cargo generate --git https://github.com --name project001_blink
 ```
 
 
 ## ビルド
 ```sh
-cd /workspaces/embassy-study/project01_blink
+cd /workspaces/embassy-study/project001_blink
 cargo build
 ```
 
@@ -22,7 +22,7 @@ cargo build
 ## Cargo.toml
 ```toml
 [package]
-name = "project01_blink"
+name = "project001_blink"
 version = "0.1.0"
 edition = "2021"
 

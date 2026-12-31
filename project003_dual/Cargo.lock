@@ -1007,7 +1007,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "project03_dual"
+name = "project003_dual"
 version = "0.1.0"
 dependencies = [
  "cortex-m",

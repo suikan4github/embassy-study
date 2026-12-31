@@ -40,5 +40,5 @@ VS Codeはコンテナ起動時にどれを使うかユーザーに問い合わ�
 ```sh
 cd /workspaces/embassy-study
 
-cargo generate --git https://github.com --name project00_turn_on
+cargo generate --git https://github.com --name project000_turn_on
 ```

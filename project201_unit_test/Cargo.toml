@@ -1,5 +1,5 @@
 [package]
-name = "project05_unit_test"
+name = "project201_unit_test"
 version = "0.1.0"
 edition = "2024"
 
@@ -22,5 +22,5 @@ cortex-m-rt = "0.7"
 mylib = { path = "mylib" }
 
 [[bin]]
-name = "project05_unit_test"
+name = "project201_unit_test"
 test = false

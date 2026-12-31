@@ -1007,7 +1007,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "project00_turn_on"
+name = "project000_turn_on"
 version = "0.1.0"
 dependencies = [
  "cortex-m",

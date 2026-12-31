@@ -1015,7 +1015,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "project04_crate"
+name = "project200_crate"
 version = "0.1.0"
 dependencies = [
  "cortex-m",

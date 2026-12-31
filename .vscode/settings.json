@@ -2,11 +2,11 @@
 {
     // rust-analyzerに認識させるサブディレクトリのリスト。
     "rust-analyzer.linkedProjects": [
-        "./project00_turn_on/Cargo.toml",
-        "./project01_blink/Cargo.toml",
-        "./project02_task/Cargo.toml",
-        "./project03_dual/Cargo.toml",
-        "./project04_crate/Cargo.toml",
-        "./project05_unit_test/Cargo.toml"
+        "./project000_turn_on/Cargo.toml",
+        "./project001_blink/Cargo.toml",
+        "./project002_task/Cargo.toml",
+        "./project003_dual/Cargo.toml",
+        "./project200_crate/Cargo.toml",
+        "./project201_unit_test/Cargo.toml"
     ]
 }

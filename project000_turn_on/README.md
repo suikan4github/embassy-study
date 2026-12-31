@@ -2,7 +2,7 @@
 
 ## ビルドおよび実行
 ```sh
-cd /workspaces/embassy-study/project00_turn_on
+cd /workspaces/embassy-study/project000_turn_on
 cargo build
 cargo run
 ```

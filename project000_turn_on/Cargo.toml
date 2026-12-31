@@ -1,5 +1,5 @@
 [package]
-name = "project00_turn_on"
+name = "project000_turn_on"
 version = "0.1.0"
 edition = "2024"
 
@@ -21,5 +21,5 @@ cortex-m = { version = "0.7", features = ["inline-asm"] }
 cortex-m-rt = "0.7"
 
 [[bin]]
-name = "project00_turn_on"
+name = "project000_turn_on"
 test = false
