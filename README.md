@@ -1,5 +1,5 @@
 # embassy-study
-RustのEmbassyフレームワークを学ぶための自習用リポジトリ。複数のプロジェクトを含む。
+RustのEmbassyフレームワークを学ぶための自習用リポジトリです。複数のプロジェクトを含みます。
 
 ## テスト済み環境
 - Fedora 45 (Kinoite)
@@ -8,9 +8,9 @@ RustのEmbassyフレームワークを学ぶための自習用リポジトリ。
 
 ## 事前の準備
 ### Fedora用の事前準備
-Fedoraの場合、VS Codeの設定を`Ctrl`+`,`で開き、`dev.containers.dockerPath`に`podman`を設定する。
+Fedoraの場合は、VS Codeの設定を`Ctrl`+`,`で開き、`dev.containers.dockerPath`に`podman`を設定します。
 
-または`settings.json`を直接編集して、以下の設定を追加する。
+または、`settings.json`を直接編集して、以下の設定を追加します。
 
 ```json
   "dev.containers.dockerPath": "podman",
@@ -18,30 +18,30 @@ Fedoraの場合、VS Codeの設定を`Ctrl`+`,`で開き、`dev.containers.docke
 
 
 ### Ubuntu用の事前準備
-Ubuntuの場合、以下のコマンドを実行して必要なパッケージをインストールする。
+Ubuntuの場合は、以下のコマンドを実行して必要なパッケージをインストールします。
 ```sh
 sudo apt update
 sudo apt install git docker-compose-v2 docker-buildx 
 sudo usermod -aG docker $USER
 ```
-コマンド実行後、一度ログアウトすること。
+コマンドの実行後は、一度ログアウトしてください。
 
 ## コンテナ
-コンテナイメージは、`ghcr.io/suikan4github/embassy-thumb-container:latest` を使用している。
+コンテナイメージには、`ghcr.io/suikan4github/embassy-thumb-container:latest` を使用しています。
 
-このコンテナには標準的なRust開発環境に加えて、ARMターゲットや必要なツールがあらかじめインストールされている。
-詳細は　[embassy-thumb-containerリポジトリ](https://github.com/suikan4github/embassy-thumb-container)を参照。
+このコンテナには、標準的なRust開発環境に加えて、ARMターゲットや必要なツールがあらかじめインストールされています。
+詳細は、[embassy-thumb-containerリポジトリ](https://github.com/suikan4github/embassy-thumb-container)を参照してください。
 
 ## devcontainer.json
-Fedora, Ubuntu, WSLの3つのデスクトップ環境で使用するため、`.devcontainer`配下にサブフォルダを作ってそれぞれの環境用の設定を置いてある。
+Fedora、Ubuntu、WSLの3つのデスクトップ環境で使用できるように、`.devcontainer`配下にサブフォルダを作成し、それぞれの環境用の設定を置いてあります。
 
-VS Codeはコンテナ起動時にどれを使うかユーザーに問い合わせる。
+VS Codeはコンテナ起動時に、どれを使用するかユーザーに問い合わせます。
 
-以下の環境で試験した。
+以下の環境で動作確認を行いました。
 - Fedora 45 (Kinoite)
 - Ubuntu 26.04 
 - WSL 2 (Windows 11) Ubuntu
 
-なお、WSL環境でRaspberry Pi Picoを使用する場合は、事前に[WSLでのBOOTSELモードの設定](WSL2.md)を行って、PicoがWSLに自動的にマウントされるようにしておくと便利である。
+なお、WSL環境でRaspberry Pi Picoを使用する場合は、事前に[WSLでのBOOTSELモードの設定](WSL2.md)を行うと、PicoがWSLに自動的にマウントされるため便利です。
 
 
