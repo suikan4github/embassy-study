@@ -42,14 +42,6 @@ VS Codeはコンテナ起動時にどれを使うかユーザーに問い合わ�
 - Ubuntu 26.04 
 - WSL 2 (Windows 11) Ubuntu
 
-なお、WSL環境でRaspberry Pi Picoを使用する場合は、事前に[WSLでのBOOTSELモードの設定](WSL.md)を行って、PicoがWSLに自動的にマウントされるようにしておくと便利である。
-
-## プロジェクトの作成
-プロジェクト名をコマンドラインで指定して作る場合はコンテナ内で以下のコマンドを実行する。
+なお、WSL環境でRaspberry Pi Picoを使用する場合は、事前に[WSLでのBOOTSELモードの設定](WSL2.md)を行って、PicoがWSLに自動的にマウントされるようにしておくと便利である。
 
 
-```sh
-cd /workspaces/embassy-study
-
-cargo generate --git https://github.com --name project_foo
-```
