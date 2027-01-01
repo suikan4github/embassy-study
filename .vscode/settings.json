@@ -6,6 +6,8 @@
         "./project001_blink/Cargo.toml",
         "./project002_task/Cargo.toml",
         "./project003_dual/Cargo.toml",
+        "./project004_switch/Cargo.toml",
+        "./project005_shared_var/Cargo.toml",
         "./project200_crate/Cargo.toml",
         "./project201_unit_test/Cargo.toml"
     ]
