@@ -1007,7 +1007,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "project005_shared_var"
+name = "project006_refcell"
 version = "0.1.0"
 dependencies = [
  "cortex-m",

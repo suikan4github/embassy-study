@@ -7,7 +7,9 @@
         "./project002_task/Cargo.toml",
         "./project003_dual/Cargo.toml",
         "./project004_switch/Cargo.toml",
-        "./project005_shared_var/Cargo.toml",
+        "./project005_cell/Cargo.toml",
+        "./project006_refcell/Cargo.toml",
+        "./project007_atomic/Cargo.toml",
         "./project200_crate/Cargo.toml",
         "./project201_unit_test/Cargo.toml"
     ]

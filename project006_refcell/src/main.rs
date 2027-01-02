@@ -2,26 +2,24 @@
 #![no_main]
 
 use embassy_executor::Spawner;
-use embassy_rp::{Peripherals, gpio::{Input, Level, Output, Pull}};
+use embassy_rp::{
+    Peripherals,
+    gpio::{Input, Level, Output, Pull},
+};
 use embassy_time::Timer;
 use {defmt_rtt as _, panic_probe as _};
 
 use core::cell::RefCell;
-use embassy_sync::blocking_mutex::raw::ThreadModeRawMutex;
 use embassy_sync::blocking_mutex::Mutex;
+use embassy_sync::blocking_mutex::raw::ThreadModeRawMutex;
 
-#[allow(dead_code)]
 struct Periods {
-    on_period: u64,
-    off_period: u64,
+    on: u64,
+    off: u64,
 }
 
-#[allow(dead_code)]
-static PERIODS: Mutex<ThreadModeRawMutex, RefCell<Periods>> = Mutex::new(RefCell::new(Periods {
-    on_period: 500,
-    off_period: 500,
-}));
-
+static SHARED_PERIODS: Mutex<ThreadModeRawMutex, RefCell<Periods>> =
+    Mutex::new(RefCell::new(Periods { on: 500, off: 500 }));
 
 #[embassy_executor::task()]
 async fn blink_task(mut led: Output<'static>) {
@@ -30,14 +28,14 @@ async fn blink_task(mut led: Output<'static>) {
         let mut off_period = 0;
 
         // PERIODSグローバル変数をロックし、on_periodとoff_periodを取得する。
-        PERIODS.lock(|periods: &RefCell<Periods>| {
-            on_period = periods.borrow().on_period ;
-            off_period = periods.borrow().off_period ;
+        SHARED_PERIODS.lock(|periods| {
+            on_period = periods.borrow().on;
+            off_period = periods.borrow().off;
         });
 
         led.set_high();
         Timer::after_millis(on_period).await;
-        
+
         led.set_low();
         Timer::after_millis(off_period).await;
     }
@@ -47,23 +45,18 @@ async fn blink_task(mut led: Output<'static>) {
 async fn read_switch_task(switch: Input<'static>) {
     loop {
         let switch_is_high = switch.is_high();
+        let on_period = if switch_is_high { 125 } else { 500 };
+        let off_period = if switch_is_high { 500 } else { 125 };
 
-        PERIODS.lock(|periods: &RefCell<Periods>| {
-            let mut periods = periods.borrow_mut();
-            if switch_is_high {
-                periods.on_period = 125;
-                periods.off_period = 500;
-            } else {
-                periods.on_period = 500;
-                periods.off_period = 125;
-            }
+        SHARED_PERIODS.lock(|periods| {
+            periods.borrow_mut().on = on_period;
+            periods.borrow_mut().off = off_period;
         });
         // スイッチの状態を読み取り、PERIODSを更新する処理をここに追加する。
         // 例えば、スイッチが押されている場合は点滅周期を短くするなど。
         Timer::after_millis(100).await;
     }
 }
-
 
 #[embassy_executor::main]
 async fn main(spawner: Spawner) {
@@ -78,7 +71,6 @@ async fn main(spawner: Spawner) {
     spawner.spawn(blink_task(led1)).unwrap();
 
     spawner.spawn(read_switch_task(switch)).unwrap();
-
 
     core::future::pending::<()>().await;
 }

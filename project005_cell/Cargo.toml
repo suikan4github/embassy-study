@@ -1,5 +1,5 @@
 [package]
-name = "project005_shared_var"
+name = "project005_cell"
 version = "0.1.0"
 edition = "2024"
 
@@ -22,5 +22,5 @@ cortex-m = { version = "0.7", features = ["inline-asm"] }
 cortex-m-rt = "0.7"
 
 [[bin]]
-name = "project005_shared_var"
+name = "project005_cell"
 test = false
