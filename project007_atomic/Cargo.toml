@@ -3,21 +3,20 @@ name = "project007_atomic"
 version = "0.1.0"
 edition = "2024"
 
-# 依存パッケージの指定
 [dependencies]
-# Embassyのパッケージとしてexecutor, time, rpを使っている。
-# defmtを使ったロギングに対応する。
+# Use Embassy packages for executor, time, and RP2040 support.
+# Enable logging with defmt.
 embassy-executor = { version = "0.7", features = ["arch-cortex-m", "executor-thread", "defmt"] }
 embassy-time = { version = "0.4", features = ["defmt", "defmt-timestamp-uptime"] }
 embassy-rp = { version = "0.3", features = ["defmt", "unstable-pac", "time-driver", "critical-section-impl", "rp2040"] }
 embassy-sync = "0.6"
 
-# デバッグ用のパッケージとしてdefmt-rttを使う。
-# 明示的には使用していないが、panic probeと組み合わせて使われる。
+# Use defmt-rtt for debugging.
+# Although not used explicitly, it is used in combination with panic-probe.
 defmt-rtt = "0.4"
 panic-probe = { version = "0.3", features = ["print-defmt"] }
 
-# Cortex-M用のパッケージ
+# Cortex-M support
 cortex-m = { version = "0.7", features = ["inline-asm"] }
 cortex-m-rt = "0.7"
 

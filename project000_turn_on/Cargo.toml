@@ -5,18 +5,18 @@ edition = "2024"
 
 # Dependencies for the ARM Cortex-M target with no operating system.
 [target.'cfg(all(target_arch = "arm", target_os = "none"))'.dependencies]
-# Using Embassy packages: executor, time, rp.
-# Supports logging with defmt.
+# Use Embassy packages for executor, time, and RP2040 support.
+# Enable logging with defmt.
 embassy-executor = { version = "0.7", features = ["arch-cortex-m", "executor-thread", "defmt"] }
 embassy-time = { version = "0.4", features = ["defmt", "defmt-timestamp-uptime"] }
 embassy-rp = { version = "0.3", features = ["defmt", "unstable-pac", "time-driver", "critical-section-impl", "rp2040"] }
 
-# Using defmt-rtt for debugging.
-# Not used explicitly, but used in combination with panic-probe.
+# Use defmt-rtt for debugging.
+# Although not used explicitly, it is used in combination with panic-probe.
 defmt-rtt = "0.4"
 panic-probe = { version = "0.3", features = ["print-defmt"] }
 
-# Packages for Cortex-M.
+# Cortex-M support
 cortex-m = { version = "0.7", features = ["inline-asm"] }
 cortex-m-rt = "0.7"
 

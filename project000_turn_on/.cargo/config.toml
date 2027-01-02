@@ -1,12 +1,11 @@
 [build]
 target = "thumbv6m-none-eabi"
 
-# `cargo run`でビルド済みELFをrunnerに渡す。
 [target.'cfg(all(target_arch = "arm", target_os = "none"))']
-# `cargo run`でUF2を生成し、BOOTSEL中のPicoへ自動で書き込む。
+# Generate UF2 with `cargo run` and automatically write it to the Pico in BOOTSEL mode.
 runner = "elf2uf2-rs -d"
 
-# Picoへ直接書き込む場合は上の行をコメントアウトし、下の行を有効にする。
+# To write directly to the Pico, comment out the line above and enable the line below.
 # runner = "probe-rs run --chip RP2040"
 
 [env]
