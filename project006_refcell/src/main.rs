@@ -36,8 +36,10 @@ async fn blink_task(mut led: Output<'static>) {
 
         // Lock the shared PERIODS variable and read on_period and off_period.
         SHARED_PERIODS.lock(|periods| {
-            on_period = periods.borrow().on;
-            off_period = periods.borrow().off;
+            let local_periods = periods.borrow();
+
+            on_period = local_periods.on;
+            off_period = local_periods.off;
         });
 
         // LED of the Raspberry Pi Pico is active-high.
@@ -58,8 +60,10 @@ async fn read_switch_task(switch: Input<'static>) {
         let off_period = if switch_is_high { 500 } else { 125 };
 
         SHARED_PERIODS.lock(|periods| {
-            periods.borrow_mut().on = on_period;
-            periods.borrow_mut().off = off_period;
+            let mut local_periods = periods.borrow_mut();
+
+            local_periods.on = on_period;
+            local_periods.off = off_period;
         });
         // Read the switch state and update PERIODS here.
         // For example, shorten the blink period when the switch is pressed.
