@@ -1,5 +1,9 @@
 
 {
+    "rust-analyzer.cargo.target": "thumbv6m-none-eabi",
+    "rust-analyzer.cfg.setTest": false,
+    "rust-analyzer.check.allTargets": false,
+
     // rust-analyzerに認識させるサブディレクトリのリスト。
     "rust-analyzer.linkedProjects": [
         "./project000_turn_on/Cargo.toml",
